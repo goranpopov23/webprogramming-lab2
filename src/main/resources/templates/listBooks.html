@@ -31,25 +31,40 @@
   <h1>Welcome to our Book Reservation App</h1>
 </header>
 <main>
+
+  <!-- Search form -->
   <form action="" method="get">
     <label>Title:</label>
     <input type="text" name="searchBarTitle">
     <label>Rating:</label>
     <input type="number" name="searchBarRating">
     <input type="submit" value="Search"><br/>
-
   </form>
-  <form th:action="@{/bookReservation}" th:method="POST">
+
+  <div th:if="${hasError == true}" style="color: red">
+    <th:block th:text="${error}"></th:block>
+  </div>
+
+  <!-- Reservation form -->
+  <form th:action="@{/bookReservation}" th:method="post">
     <h2>Choose a book:</h2>
+
     <div class="book-option" th:each="book : ${books}">
       <label>
         <input type="radio" name="selectedBook" th:value="${book.title}" required>
         Title: <span th:text="${book.title}"></span>,
         Genre: <span th:text="${book.genre}"></span>,
-        Rating: <span th:text="${book.averageRating}"></span>
+        Rating: <span th:text="${book.averageRating}"></span>,
+        Author: <span th:text="${book.author.name} + ' ' + ${book.author.surname}"></span>
       </label>
-      <br/>
+      <!-- Action buttons outside the main form -->
+      <a th:href="@{'/books/edit/' + ${book.id}}">Edit</a> |
+      <a th:href="@{'/books/delete/' + ${book.id}}">Delete</a>
     </div>
+
+    <a th:href="@{/books/add}">
+      <button type="button">Add a new book</button>
+    </a>
 
     <h2>Enter your information:</h2>
     <label>Your Name:</label>

@@ -7,4 +7,7 @@ import java.util.List;
 public interface BookService {
     List<Book> listAll();
     List<Book> searchBooks(String text, Double rating);
+    Book findById(Long id);
+    Book save(Book book);
+    void deleteById(Long Id);
 }

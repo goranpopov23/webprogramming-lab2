@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
+import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab.model.Book;
 import mk.ukim.finki.wp.lab.repository.impl.BookRepositoryImpl;
 import mk.ukim.finki.wp.lab.service.BookService;
@@ -27,5 +28,20 @@ public class BookServiceImpl implements BookService {
             throw new IllegalArgumentException();
         }
         return bookRepository.searchBooks(text,rating);
+    }
+    @Override
+    public Book findById(Long id) {
+        return bookRepository.findById(id);
+    }
+
+    @Override
+    public Book save(Book book) {
+        bookRepository.save(book);
+        return book;
+    }
+
+    @Override
+    public void deleteById(Long Id) {
+        bookRepository.deleteById(Id);
     }
 }

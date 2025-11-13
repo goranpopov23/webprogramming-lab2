@@ -15,7 +15,7 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 import java.io.IOException;
 
-@WebServlet(name = "book-reservation" , urlPatterns = "/bookReservation")
+@WebServlet(name = "book-reservation" , urlPatterns = "/bookReservation1")
 public class BookReservationServlet extends HttpServlet {
     private final BookReservationService bookReservationService;
     private final SpringTemplateEngine springTemplateEngine;

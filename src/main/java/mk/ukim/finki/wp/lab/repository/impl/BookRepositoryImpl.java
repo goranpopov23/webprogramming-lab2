@@ -19,4 +19,21 @@ public class BookRepositoryImpl implements BookRepository {
     public List<Book> searchBooks(String text, Double rating) {
         return DataHolder.books.stream().filter(r -> r.getTitle().contains(text) && r.getAverageRating() >= rating).collect(Collectors.toList());
     }
+
+    @Override
+    public Book findById(Long id) {
+        return DataHolder.books.stream().filter(r -> r.getId().equals(id)).findFirst().orElse(null);
+    }
+
+    @Override
+    public Book save(Book book) {
+        DataHolder.books.removeIf(r -> r.getId().equals(book.getId()));
+        DataHolder.books.add(book);
+        return book;
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        DataHolder.books.removeIf(r -> r.getId().equals(id));
+    }
 }
